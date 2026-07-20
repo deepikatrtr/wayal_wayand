@@ -38,3 +38,7 @@ dist-ssr
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Duplicate/nested directories
+hillside-vista2/
+

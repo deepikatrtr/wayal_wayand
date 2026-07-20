@@ -1,88 +1,88 @@
 import {
-HashRouter,
-Routes,
-Route,
+  HashRouter,
+  Routes,
+  Route,
+  useLocation,
 } from "react-router-dom";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 
 import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
 import Loading from "./components/Loading";
+import WhatsAppButton from "./components/WhatsAppButton";
+import PageTransition from "./components/PageTransition";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Villas from "./pages/Villas";
+import RoomDetails from "./pages/RoomDetails";
 import Gallery from "./pages/Gallery";
 import Blog from "./pages/Blog";
 import Contact from "./pages/Contact";
-import Booking from "./pages/Booking";
 
-export default function App() {
-const [loading, setLoading] = useState(true);
+// Inner component that reads location for AnimatePresence key
+function AnimatedRoutes() {
+  const location = useLocation();
 
-useEffect(() => {
-const timer = setTimeout(() => {
-setLoading(false);
-}, 2500);
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
 
+        <Route path="/" element={
+          <PageTransition><Home /></PageTransition>
+        } />
 
-return () => clearTimeout(timer);
+        <Route path="/about" element={
+          <PageTransition><About /></PageTransition>
+        } />
 
+        <Route path="/villas" element={
+          <PageTransition><Villas /></PageTransition>
+        } />
 
-}, []);
+        <Route path="/room/:id" element={
+          <PageTransition><RoomDetails /></PageTransition>
+        } />
 
-if (loading) {
-return <Loading />;
+        <Route path="/gallery" element={
+          <PageTransition><Gallery /></PageTransition>
+        } />
+
+        <Route path="/blog" element={
+          <PageTransition><Blog /></PageTransition>
+        } />
+
+        <Route path="/contact" element={
+          <PageTransition><Contact /></PageTransition>
+        } />
+
+        <Route path="/booking" element={
+          <PageTransition><Villas /></PageTransition>
+        } />
+
+      </Routes>
+    </AnimatePresence>
+  );
 }
 
-return ( <HashRouter>
+export default function App() {
+  const [loading, setLoading] = useState(true);
 
-  <ScrollToTop />
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 2500);
+    return () => clearTimeout(timer);
+  }, []);
 
-  <Navbar />
+  if (loading) return <Loading />;
 
-  <Routes>
-
-    <Route
-      path="/"
-      element={<Home />}
-    />
-
-    <Route
-      path="/about"
-      element={<About />}
-    />
-
-    <Route
-      path="/villas"
-      element={<Villas />}
-    />
-
-    <Route
-      path="/gallery"
-      element={<Gallery />}
-    />
-
-    <Route
-      path="/blog"
-      element={<Blog />}
-    />
-
-    <Route
-      path="/contact"
-      element={<Contact />}
-    />
-
-    <Route
-      path="/booking"
-      element={<Booking />}
-    />
-
-  </Routes>
-
-</HashRouter>
-
-
-);
+  return (
+    <HashRouter>
+      <ScrollToTop />
+      <Navbar />
+      <WhatsAppButton />
+      <AnimatedRoutes />
+    </HashRouter>
+  );
 }

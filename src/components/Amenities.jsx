@@ -1,37 +1,37 @@
 import { motion } from "framer-motion";
 import {
-  Plane,
   Wifi,
-  Coffee,
-  Car,
+  UtensilsCrossed,
+  Flame,
+  Trees,
 } from "lucide-react";
 
-import VillaImage from "../assets/1.png";
+import VillaImage from "../assets/resort_house.jpg";
 
 const amenities = [
   {
-    icon: <Plane size={26} />,
-    title: "Pick Up & Drop",
-    description:
-      "Luxury airport transfers and private transportation services.",
-  },
-  {
     icon: <Wifi size={26} />,
-    title: "Free Internet",
+    title: "Free Wi-Fi",
     description:
-      "Fast and reliable high-speed internet throughout the property.",
+      "Stay connected with fast, complimentary Wi-Fi throughout the entire resort property.",
   },
   {
-    icon: <Coffee size={26} />,
-    title: "Breakfast",
+    icon: <UtensilsCrossed size={26} />,
+    title: "Homemade Local Meals",
     description:
-      "Complimentary gourmet breakfast prepared fresh every morning.",
+      "Savour authentic, delicious homemade Wayanad cuisine prepared fresh by our hosts.",
   },
   {
-    icon: <Car size={26} />,
-    title: "Parking Space",
+    icon: <Flame size={26} />,
+    title: "Outdoor Fireplace",
     description:
-      "Safe and secure parking facilities available for every guest.",
+      "Gather around a crackling outdoor fireplace for cozy evenings under the stars.",
+  },
+  {
+    icon: <Trees size={26} />,
+    title: "Garden & Play Area",
+    description:
+      "A lush garden with a children's indoor play area and a sunny terrace to relax.",
   },
 ];
 
@@ -52,7 +52,7 @@ export default function Amenities() {
           >
             <img
               src={VillaImage}
-              alt="Luxury Hillside Villa"
+              alt="Wayal Wayanad Farm Resort"
               className="
                 w-full
                 h-full
@@ -75,13 +75,13 @@ export default function Amenities() {
               className="mb-8"
             >
               <p className="uppercase tracking-[6px] text-gray-400 text-sm mb-4">
-                Villa Overview
+                Resort Facilities
               </p>
 
               <h2 className="font-serif text-[#163b34] text-4xl md:text-6xl leading-tight">
-                Premium Amenities
+                All The Comforts
                 <br />
-                For Your Comfort
+                Of Home In Nature
               </h2>
             </motion.div>
 

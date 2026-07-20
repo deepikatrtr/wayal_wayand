@@ -1,250 +1,272 @@
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
-import heroImg from "../assets/1.png";
-import featuredImg from "../assets/5.png";
-import blog1 from "../assets/2.png";
-import blog2 from "../assets/3.png";
-import blog3 from "../assets/4.png";
-import blog4 from "../assets/6.png";
-import blog5 from "../assets/7.png";
-import blog6 from "../assets/8.png";
 
-const blogs = [
-  {
-    title: "Luxury Travel Trends In 2026",
-    image: blog1,
-    category: "Travel",
+// Assets imports
+import resortNight from "../assets/resort_night.png";
+import resortHouse from "../assets/resort_house.jpg";
+import resortVeranda from "../assets/resort_veranda.png";
+import resortPath from "../assets/resort_path.png";
+import resortFrontCar from "../assets/resort_front_car.jpg";
+import viewFromVeranda from "../assets/view_from_veranda.jpg";
+import verandaWalkway1 from "../assets/veranda_walkway_1.jpg";
+import verandaWalkway2 from "../assets/veranda_walkway_2.jpg";
+
+// Variants for stagger container
+const gridContainerVariants = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: { staggerChildren: 0.08 },
   },
-  {
-    title: "Top Reasons To Choose Private Villas",
-    image: blog2,
-    category: "Luxury",
+};
+
+// Variants for each blog card
+const cardVariants = {
+  hidden: { opacity: 0, y: 30 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
   },
-  {
-    title: "Wellness Retreats For Mind & Body",
-    image: blog3,
-    category: "Wellness",
-  },
-  {
-    title: "Best Romantic Getaways",
-    image: blog4,
-    category: "Travel",
-  },
-  {
-    title: "Fine Dining Experiences",
-    image: blog5,
-    category: "Dining",
-  },
-  {
-    title: "Family Vacation Guide",
-    image: blog6,
-    category: "Lifestyle",
-  },
-];
+};
 
 export default function Blog() {
   return (
-    <div className="bg-[#083b35] text-white">
+    <div className="bg-[#fdfbf8] text-[#163b34] overflow-hidden">
 
-      {/* HERO */}
-      <section className="relative h-screen w-full overflow-hidden">
-
+      {/* 1. HERO BANNER - Matching Serenity/Carmelina theme */}
+      <section className="relative h-[450px] w-full flex items-center justify-center text-center overflow-hidden">
         <img
-          src={heroImg}
-          alt="Blog Hero"
-          className="absolute inset-0 w-full h-full object-cover"
+          src={resortPath}
+          alt="Blog Banner"
+          className="absolute inset-0 w-full h-full object-cover brightness-[0.5]"
         />
+        
+        <div className="absolute inset-0 bg-black/45 z-10" />
 
-        <div className="absolute inset-0 bg-[#163b34]/60" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#163b34]/10 via-[#163b34]/30 to-[#083b35]" />
+        <div className="relative z-20 max-w-4xl mx-auto px-6 mt-16 space-y-4">
+          {/* Hero h1 — animate on mount */}
+          <motion.h1
+            className="text-white text-5xl md:text-7xl font-light uppercase tracking-wider"
+            style={{ fontFamily: "'Playfair Display', serif" }}
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+          >
+            Blog
+          </motion.h1>
 
-        <div className="relative z-10 h-full flex items-center">
-          <div className="max-w-7xl mx-auto w-full px-6 md:px-12 lg:px-16">
+          {/* Breadcrumb — fade in after hero */}
+          <motion.div
+            className="text-white/60 text-xs font-sans tracking-widest uppercase pt-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+          >
+            <Link to="/" className="hover:underline">Home</Link> &gt; <span className="text-white">Blog</span>
+          </motion.div>
+        </div>
+      </section>
 
-            <p className="uppercase tracking-[8px] text-white/80 mb-6">
-              Travel Journal
-            </p>
-
-            <h1 className="font-serif leading-none text-[4rem] md:text-[7rem] lg:text-[10rem]">
-              Blog
-            </h1>
-
-            <p className="mt-8 text-white/80 text-lg md:text-xl leading-relaxed max-w-2xl">
-              Discover luxury destinations, travel inspiration,
-              wellness escapes, and exclusive experiences curated
-              for modern travelers.
-            </p>
-
+      {/* 2. MAIN SECTION HEADER */}
+      <section className="max-w-7xl mx-auto px-6 md:px-8 pt-24 pb-12">
+        <div className="grid lg:grid-cols-2 gap-8 items-start">
+          {/* Section heading — scroll-reveal */}
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6 }}
+          >
+            <p className="text-[#d8b36a] text-xs uppercase tracking-[0.25em] font-bold mb-3">OUR BLOG</p>
+            <h2
+              className="text-3xl md:text-5xl font-light text-[#163b34] font-serif"
+              style={{ fontFamily: "'Playfair Display', serif" }}
+            >
+              Our News &amp; Article
+            </h2>
+          </motion.div>
+          <div className="text-gray-500 text-sm md:text-base leading-relaxed lg:pt-6">
+            Stay connected with the latest travel stories, local sightseeing guides, traditional culinary recipes, and authentic hospitality updates from Wayal Wayanad Farm Resort in Kerala.
           </div>
         </div>
-
       </section>
 
-      {/* INTRO CARD */}
-      <section className="relative py-20 px-6">
+      {/* 3. ASYMMETRIC GRID OF ARTICLES/CARDS */}
+      <section className="max-w-7xl mx-auto px-4 md:px-8 pb-28">
 
-        <div className="max-w-6xl mx-auto bg-[#0d4d46] border border-white/10 rounded-[40px] p-10 md:p-16 shadow-2xl">
+        {/* Grid container — stagger children on scroll */}
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
+          variants={gridContainerVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+        >
 
-          <p className="uppercase tracking-[5px] text-white/70 mb-4">
-            Latest Stories
-          </p>
-
-          <h2 className="font-serif text-4xl md:text-6xl mb-6">
-            Explore Luxury Travel Inspiration
-          </h2>
-
-          <p className="text-white/70 text-lg leading-relaxed">
-            From exclusive villa experiences to wellness retreats and
-            destination guides, discover stories designed to inspire
-            your next unforgettable journey.
-          </p>
-
-        </div>
-
-      </section>
-
-      {/* FEATURED ARTICLE */}
-      <section className="max-w-7xl mx-auto px-6 py-32">
-
-        <div className="grid lg:grid-cols-2 gap-20 items-center">
-
+          {/* Spot 1: Tall Left Card (spans row 1 and 2 in Column 1) */}
           <motion.div
-            initial={{ opacity: 0, x: -80 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
+            variants={cardVariants}
+            whileHover={{ y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="group lg:col-span-1 lg:row-span-2 h-[350px] lg:h-[620px] rounded-3xl overflow-hidden shadow-lg border border-gray-150 relative cursor-pointer"
           >
-            <img
-              src={featuredImg}
-              alt="Featured Story"
-              className="w-full rounded-[40px] shadow-2xl object-cover"
-            />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 80 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-
-            <p className="uppercase tracking-[5px] text-white/50 mb-4">
-              Featured Story
-            </p>
-
-            <h2 className="font-serif text-5xl md:text-7xl lg:text-8xl leading-tight">
-              Luxury Travel
-              <br />
-              Trends In 2026
-            </h2>
-
-            <p className="text-lg text-white/70 mt-8 leading-relaxed">
-              Discover how modern travelers are embracing luxury villas,
-              wellness escapes, private experiences, and personalized hospitality.
-            </p>
-
-            <button className="mt-10 bg-white text-[#163b34] px-10 py-4 rounded-full font-semibold hover:scale-105 transition">
-              Read Article
-            </button>
-
-          </motion.div>
-
-        </div>
-
-      </section>
-            {/* ARTICLES */}
-      <section className="py-32 bg-[#0a443d]">
-
-        <div className="max-w-7xl mx-auto px-6">
-
-          <div className="text-center mb-20">
-
-            <p className="uppercase tracking-[5px] text-white/50 mb-4">
-              Latest Articles
-            </p>
-
-            <h2 className="font-serif text-5xl md:text-7xl lg:text-8xl">
-              Travel Inspiration
-            </h2>
-
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-
-            {blogs.map((blog, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -10 }}
-                className="bg-[#0d4d46] rounded-[35px] overflow-hidden shadow-2xl border border-white/10"
+            <img src={resortVeranda} alt="Safety Tips" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent z-10" />
+            
+            <div className="absolute bottom-0 p-6 z-20 text-left space-y-2">
+              <span className="text-white/70 text-[10px] font-bold tracking-widest uppercase">
+                🕒 December 26, 2026
+              </span>
+              <h3
+                className="text-white text-xl font-bold font-serif leading-tight"
+                style={{ fontFamily: "'Playfair Display', serif" }}
               >
-                <div className="overflow-hidden">
-                  <img
-                    src={blog.image}
-                    alt={blog.title}
-                    className="w-full h-[280px] object-cover hover:scale-110 transition duration-700"
-                  />
-                </div>
+                Safety And Security Tips For Travelers
+              </h3>
+            </div>
+          </motion.div>
 
-                <div className="p-8">
+          {/* Spot 2: Center Top Card */}
+          <motion.div
+            variants={cardVariants}
+            whileHover={{ y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="group lg:col-span-1 lg:row-span-1 h-[220px] lg:h-[298px] rounded-3xl overflow-hidden shadow-lg border border-gray-150 relative cursor-pointer"
+          >
+            <img src={resortHouse} alt="Choose Destination" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent z-10" />
+            
+            <div className="absolute bottom-0 p-6 z-20 text-left space-y-2">
+              <span className="text-white/70 text-[10px] font-bold tracking-widest uppercase">
+                🕒 December 26, 2026
+              </span>
+              <h3
+                className="text-white text-lg font-bold font-serif leading-tight"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                Steps To Choose The Best Destination
+              </h3>
+            </div>
+          </motion.div>
 
-                  <span className="text-white/70 text-sm uppercase tracking-[3px]">
-                    {blog.category}
-                  </span>
+          {/* Spot 3: Right Top Card */}
+          <motion.div
+            variants={cardVariants}
+            whileHover={{ y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="group lg:col-span-1 lg:row-span-1 h-[220px] lg:h-[298px] rounded-3xl overflow-hidden shadow-lg border border-gray-150 relative cursor-pointer"
+          >
+            <img src={resortFrontCar} alt="Planning Trip" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent z-10" />
+            
+            <div className="absolute bottom-0 p-6 z-20 text-left space-y-2">
+              <span className="text-white/70 text-[10px] font-bold tracking-widest uppercase">
+                🕒 December 26, 2026
+              </span>
+              <h3
+                className="text-white text-lg font-bold font-serif leading-tight"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                18 Easy Steps To Planning Your Trip
+              </h3>
+            </div>
+          </motion.div>
 
-                  <h3 className="font-serif text-3xl text-white mt-4">
-                    {blog.title}
-                  </h3>
+          {/* Spot 4: Center Bottom Card */}
+          <motion.div
+            variants={cardVariants}
+            whileHover={{ y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="group lg:col-span-1 lg:row-span-1 h-[220px] lg:h-[298px] rounded-3xl overflow-hidden shadow-lg border border-gray-150 relative cursor-pointer"
+          >
+            <img src={viewFromVeranda} alt="Best Hotels" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent z-10" />
+            
+            <div className="absolute bottom-0 p-6 z-20 text-left space-y-2">
+              <span className="text-white/70 text-[10px] font-bold tracking-widest uppercase">
+                🕒 December 26, 2026
+              </span>
+              <h3
+                className="text-white text-lg font-bold font-serif leading-tight"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                These Are The 7 Best Hotels In The World
+              </h3>
+            </div>
+          </motion.div>
 
-                  <button className="mt-6 flex items-center gap-2 text-white font-semibold">
-                    Read More
-                    <ArrowRight size={18} />
-                  </button>
+          {/* Spot 5: Right Bottom Card */}
+          <motion.div
+            variants={cardVariants}
+            whileHover={{ y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="group lg:col-span-1 lg:row-span-1 h-[220px] lg:h-[298px] rounded-3xl overflow-hidden shadow-lg border border-gray-150 relative cursor-pointer"
+          >
+            <img src={resortNight} alt="Selected Resort" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent z-10" />
+            
+            <div className="absolute bottom-0 p-6 z-20 text-left space-y-2">
+              <span className="text-white/70 text-[10px] font-bold tracking-widest uppercase">
+                🕒 December 26, 2026
+              </span>
+              <h3
+                className="text-white text-lg font-bold font-serif leading-tight"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                Wayal Selected As Top 3 Farm Resort
+              </h3>
+            </div>
+          </motion.div>
 
-                </div>
+          {/* Spot 6: Wide Bottom Left Horizontal Card */}
+          <motion.div
+            variants={cardVariants}
+            whileHover={{ y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="group lg:col-span-2 lg:row-span-1 h-[250px] lg:h-[320px] rounded-3xl overflow-hidden shadow-lg border border-gray-150 relative cursor-pointer"
+          >
+            <img src={verandaWalkway1} alt="Walkway Deck" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent z-10" />
+            
+            <div className="absolute bottom-0 p-6 z-20 text-left space-y-2">
+              <span className="text-white/70 text-[10px] font-bold tracking-widest uppercase">
+                🕒 December 26, 2026
+              </span>
+              <h3
+                className="text-white text-xl font-bold font-serif leading-tight"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                18 Easy Steps To Planning Your Trip
+              </h3>
+            </div>
+          </motion.div>
 
-              </motion.div>
-            ))}
+          {/* Spot 7: Wide Bottom Right Horizontal Card */}
+          <motion.div
+            variants={cardVariants}
+            whileHover={{ y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="group lg:col-span-1 lg:row-span-1 h-[250px] lg:h-[320px] rounded-3xl overflow-hidden shadow-lg border border-gray-150 relative cursor-pointer"
+          >
+            <img src={verandaWalkway2} alt="Walkway Sunlit" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent z-10" />
+            
+            <div className="absolute bottom-0 p-6 z-20 text-left space-y-2">
+              <span className="text-white/70 text-[10px] font-bold tracking-widest uppercase">
+                🕒 December 26, 2026
+              </span>
+              <h3
+                className="text-white text-xl font-bold font-serif leading-tight"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                These Are The 7 Best Hotels In The World
+              </h3>
+            </div>
+          </motion.div>
 
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* CTA */}
-      <section className="bg-[#062f2a] py-32">
-
-        <div className="max-w-5xl mx-auto text-center px-6">
-
-          <h2 className="font-serif text-5xl md:text-7xl lg:text-8xl">
-            Stay Inspired
-          </h2>
-
-          <p className="text-white/70 mt-8 text-lg max-w-2xl mx-auto">
-            Receive travel stories, luxury destination guides,
-            and exclusive experiences directly to your inbox.
-          </p>
-
-          <div className="mt-10 flex flex-col md:flex-row gap-4 justify-center">
-
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="md:w-[420px] px-6 py-4 rounded-full outline-none bg-white/10 border border-white/10 text-white placeholder:text-white/50"
-            />
-
-            <button className="bg-white text-[#163b34] px-8 py-4 rounded-full font-semibold hover:scale-105 transition">
-              Subscribe
-            </button>
-
-          </div>
-
-        </div>
+        </motion.div>
 
       </section>
 

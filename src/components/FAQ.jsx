@@ -4,19 +4,19 @@ import { Plus, Minus } from "lucide-react";
 const faqs = [
   {
     q: "How do I make a reservation?",
-    a: "Reservations can be made directly through our website or concierge team.",
+    a: "Reservations can be made directly through our website, or by emailing us at wayalwayanad@gmail.com / calling +91 98765 43210.",
   },
   {
-    q: "Are airport transfers available?",
-    a: "Yes. Private luxury airport transfers are available for all guests.",
+    q: "What are the check-in and check-out times?",
+    a: "Check-in is from 2:00 PM to 11:00 PM, and check-out is from 6:00 AM to 12:00 PM.",
   },
   {
-    q: "Do villas have private pools?",
-    a: "Most premium villas include private infinity pools.",
+    q: "Is transportation recommended?",
+    a: "Yes. Because our farm resort is tucked away in a quiet, rural area of Panamaram, renting a bike or car is highly recommended for exploring Wayanad.",
   },
   {
-    q: "Is breakfast included?",
-    a: "Yes. Complimentary gourmet breakfast is included.",
+    q: "Are meals provided at the resort?",
+    a: "Yes! We serve delicious, traditional homemade local meals prepared fresh for our guests.",
   },
 ];
 

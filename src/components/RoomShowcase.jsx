@@ -2,17 +2,17 @@ import { motion } from "framer-motion";
 
 const rooms = [
   {
-    title: "Presidential Suite",
+    title: "Spacious Family Room",
     image:
       "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85",
   },
   {
-    title: "Luxury Forest Villa",
+    title: "Deluxe Garden Cottage",
     image:
       "https://images.unsplash.com/photo-1600585154526-990dced4db0d",
   },
   {
-    title: "Infinity Pool Residence",
+    title: "Premium Farm Cottage",
     image:
       "https://images.unsplash.com/photo-1512917774080-9991f1c4c750",
   },

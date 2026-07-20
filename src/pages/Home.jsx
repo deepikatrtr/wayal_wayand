@@ -1,40 +1,35 @@
 import Hero from "../components/Hero";
-import AboutPreview from "../components/AboutPreview";
-import Features from "../components/Features";
-import Amenities from "../components/Amenities";
+
 import VillaShowcase from "../components/VillaShowcase";
+import ContactMap from "../components/ContactMap";
+import InstagramGrid from "../components/InstagramGrid";
 import Testimonials from "../components/Testimonials";
-import Articles from "../components/Articles";
-import FAQ from "../components/FAQ";
 import Footer from "../components/Footer";
-import StatsSection from "../components/StatsSection";
 
 export default function Home() {
   return (
     <main className="bg-[#083b35]">
 
-      {/* HERO */}
+      {/* HERO — original left-aligned design */}
       <Hero />
 
       {/* WHITE CONTENT WRAPPER */}
-
       <div className="bg-[#f7f4ef]">
 
-        <StatsSection />
-        
-        <AboutPreview />
+        {/* About — "A Legendary Welcome, Every Time" */}
 
-        <Features />
 
-        <Amenities />
-
+        {/* Cabins — "Blend Yourself With Nature" */}
         <VillaShowcase />
 
+        {/* Testimonials — unchanged */}
         <Testimonials />
 
-        <Articles />
+        {/* Map + Contact card */}
+        <ContactMap />
 
-        <FAQ />
+        {/* Instagram grid */}
+        <InstagramGrid />
 
       </div>
 

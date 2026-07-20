@@ -1,25 +1,26 @@
 import { motion } from "framer-motion";
+import resortNight from "../assets/resort_night.png";
 
 const features = [
   {
-    title: "Private Villas & Gardens",
+    title: "Family Rooms & Cottages",
     description:
-      "Experience complete privacy surrounded by lush greenery and breathtaking landscapes.",
+      "Spacious rooms and cottages with private entrances, surrounded by rural greenery.",
   },
   {
-    title: "Luxurious Interiors",
+    title: "Home Comforts",
     description:
-      "Carefully designed interiors combining elegance, comfort, and timeless sophistication.",
+      "Includes fast free Wi-Fi, daily housekeeping, and comfortable seating areas.",
   },
   {
-    title: "Secluded Dining Areas",
+    title: "Shared Kitchen & Fireplace",
     description:
-      "Enjoy gourmet cuisine in exclusive spaces crafted for memorable moments.",
+      "Enjoy the convenience of a shared kitchen and warm up by our outdoor fireplace.",
   },
   {
-    title: "Entertainment Spaces",
+    title: "Play Area & Terrace",
     description:
-      "Premium lounges and leisure areas designed for relaxation and enjoyment.",
+      "A children's play area, a beautiful garden, and a sunny terrace to unwind.",
   },
 ];
 
@@ -36,8 +37,7 @@ export default function Features() {
           <div
             className="relative min-h-[700px] lg:min-h-[750px]"
             style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=2200')",
+              backgroundImage: `url(${resortNight})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
             }}
@@ -56,7 +56,7 @@ export default function Features() {
                 transition={{ duration: 0.8 }}
               >
                 <p className="uppercase tracking-[4px] text-white/60 text-sm mb-6">
-                  Luxury Features
+                  Resort Features
                 </p>
 
                 <h2
@@ -70,9 +70,9 @@ export default function Features() {
                     max-w-4xl
                   "
                 >
-                  Discover The Exceptional Features
-                  That Make Our Villa Truly
-                  Unforgettable
+                  Discover The Unique Features
+                  That Make Wayal Wayanad Truly
+                  Special
                 </h2>
               </motion.div>
 

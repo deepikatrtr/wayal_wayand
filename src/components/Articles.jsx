@@ -2,19 +2,19 @@ import { motion } from "framer-motion";
 
 const articles = [
   {
-    title: "Luxury Travel Trends 2026",
+    title: "Wayanad Bamboo Rafting Guide",
     image:
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200",
     date: "May 15, 2026",
   },
   {
-    title: "Top Reasons To Choose Private Villas",
+    title: "Top Places to Visit in Wayanad",
     image:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200",
     date: "May 18, 2026",
   },
   {
-    title: "Best Nature Escapes This Year",
+    title: "Authentic Malabar Flavors & Meals",
     image:
       "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200",
     date: "May 25, 2026",

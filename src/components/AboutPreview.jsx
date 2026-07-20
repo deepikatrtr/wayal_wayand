@@ -1,141 +1,141 @@
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { useRef } from "react";
+import { PlayCircle } from "lucide-react";
 
-import VillaImage1 from "../assets/6.png";
-import VillaImage2 from "../assets/7.png";
+import Img1 from "../assets/resort_house.jpg";
+import Img2 from "../assets/resort_veranda.png";
 
 export default function AboutPreview() {
   const navigate = useNavigate();
 
-  const statsRef = useRef(null);
-
-  const statsInView = useInView(statsRef, {
-    once: true,
-    amount: 0.8,
-  });
-
   return (
-    <section className="bg-[#083b35] py-8">
-      <div className="w-full">
-        <div className="bg-[#F6F1E8] mx-6 lg:mx-8 mt-6 lg:mt-0 rounded-[40px] overflow-hidden">
-          <div className="px-6 md:px-10 lg:px-14 py-16 md:py-20 lg:py-24">
-            {/* Top Content */}
-            <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-              {/* Left */}
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-              >
-                <p className="uppercase tracking-[4px] text-[#7C8B86] text-sm mb-6">
-                  About Us
-                </p>
+    <section className="bg-[#f9f7f2] py-24 lg:py-32 px-6 md:px-12 lg:px-20">
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 xl:gap-24 items-center">
 
-                <h2 className="font-serif text-[#2F3A3D] leading-[1.1] text-3xl md:text-5xl lg:text-6xl">
-                  Welcome To
-                  <br />
-                  HillsideVista
-                  <br />
-                  The Best Destination
-                  <br />
-                  For Tranquility
-                </h2>
+        {/* ── LEFT: Text ── */}
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="flex flex-col gap-6"
+        >
+          {/* Label */}
+          <p
+            className="text-[#b89553] text-[10px] uppercase tracking-[0.42em] font-semibold"
+            style={{ fontFamily: "'Outfit', sans-serif" }}
+          >
+            About Us
+          </p>
 
-                <button
-                  onClick={() => navigate("/about")}
-                  className="
-                    mt-10
-                    bg-[#2D6668]
-                    hover:bg-[#24595B]
-                    text-white
-                    px-8
-                    py-4
-                    rounded-full
-                    transition-all
-                    duration-300
-                    shadow-lg
-                    hover:shadow-xl
-                    hover:-translate-y-1
-                  "
-                >
-                  View Gallery →
-                </button>
-              </motion.div>
+          {/* Heading */}
+          <h2
+            className="text-[#163b34] font-light leading-[1.12]"
+            style={{
+              fontFamily: "'Playfair Display', serif",
+              fontSize: "clamp(2rem, 4vw, 3.4rem)",
+            }}
+          >
+            A Legendary Welcome,
+            <br />
+            Every Time
+          </h2>
 
-              {/* Right */}
-              <motion.div
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="flex items-center"
-              >
-                <p className="text-[#55636A] leading-relaxed text-base md:text-lg max-w-xl">
-                  Our villas and resorts combine contemporary luxury with
-                  breathtaking natural surroundings. Whether you seek a romantic
-                  getaway, family retreat, wellness escape, or unforgettable
-                  vacation, HillsideVista delivers world-class hospitality,
-                  premium experiences, and timeless comfort. Nestled among lush
-                  landscapes and spectacular views, every stay is designed to
-                  create memories that last a lifetime.
-                </p>
-              </motion.div>
-            </div>
+          {/* Body paragraphs */}
+          <p className="text-gray-500 text-[15px] leading-relaxed max-w-lg">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
+            ac fermentum diam. Vestibulum ante ipsum primis in faucibus orci
+            luctus et ultrices posuere cubilia curae; Fusce ornare accumsan.
+          </p>
+          <p className="text-gray-500 text-[15px] leading-relaxed max-w-lg">
+            Nestled in Panamaram, Wayanad, our farm resort offers a peaceful
+            rural getaway surrounded by lush greenery, spice gardens, and
+            plantation walks. Enjoy authentic Kerala hospitality every day.
+          </p>
 
-            {/* Images */}
-            <div className="grid lg:grid-cols-2 gap-8 mt-14 lg:mt-16">
-              <motion.div
-                initial={{ opacity: 0, y: 60 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-              >
-                <img
-                  src={VillaImage1}
-                  alt="Luxury Hillside Villa"
-                  className="
-                    w-full
-                    h-[280px]
-                    md:h-[380px]
-                    lg:h-[420px]
-                    object-cover
-                    rounded-[30px]
-                    shadow-[0_12px_35px_rgba(47,58,61,0.18)]
-                    hover:scale-[1.02]
-                    transition-all
-                    duration-500
-                  "
-                />
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 60 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-              >
-                <img
-                  src={VillaImage2}
-                  alt="Luxury Mountain Resort"
-                  className="
-                    w-full
-                    h-[280px]
-                    md:h-[380px]
-                    lg:h-[420px]
-                    object-cover
-                    rounded-[30px]
-                    shadow-[0_12px_35px_rgba(47,58,61,0.18)]
-                    hover:scale-[1.02]
-                    transition-all
-                    duration-500
-                  "
-                />
-              </motion.div>
-            </div>
+          {/* Buttons */}
+          <div className="flex flex-wrap gap-4 pt-2">
+            <button
+              onClick={() => navigate("/booking")}
+              className="bg-[#183c2a] hover:bg-[#225039] text-white text-[11px] font-bold uppercase tracking-[0.25em] px-8 py-4 rounded-md transition duration-300 shadow-md"
+              style={{ fontFamily: "'Outfit', sans-serif" }}
+            >
+              Get Your Reservation
+            </button>
+            <button
+              onClick={() => navigate("/about")}
+              className="border border-[#163b34]/25 hover:border-[#163b34] text-[#163b34] text-[11px] font-bold uppercase tracking-[0.25em] px-8 py-4 rounded-md transition duration-300"
+              style={{ fontFamily: "'Outfit', sans-serif" }}
+            >
+              Learn More
+            </button>
           </div>
-        </div>
+        </motion.div>
+
+        {/* ── RIGHT: Image Collage ── */}
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.1 }}
+          className="relative flex gap-4 items-end justify-center"
+          style={{ height: "520px" }}
+        >
+          {/* Left image — slightly shorter, sits lower */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="relative w-[44%] h-[80%] rounded-[22px] overflow-hidden shadow-xl self-end"
+          >
+            <img
+              src={Img2}
+              alt="Veranda"
+              className="w-full h-full object-cover"
+            />
+          </motion.div>
+
+          {/* Right image — taller, full height */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="relative w-[52%] h-full rounded-[22px] overflow-hidden shadow-2xl"
+          >
+            <img
+              src={Img1}
+              alt="Resort"
+              className="w-full h-full object-cover"
+            />
+
+            {/* Play button overlay */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <button
+                onClick={() => navigate("/gallery")}
+                className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-sm border border-white/50 flex items-center justify-center hover:scale-110 hover:bg-white/30 transition duration-300 shadow-2xl"
+              >
+                <PlayCircle size={34} className="text-white" />
+              </button>
+            </div>
+
+            {/* 30+ badge — bottom-left of right image */}
+            <div className="absolute bottom-4 left-4 bg-[#183c2a]/90 backdrop-blur-sm text-white px-4 py-2.5 rounded-xl shadow-lg">
+              <span
+                className="block text-2xl font-bold leading-none"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                30+
+              </span>
+              <span className="text-[10px] uppercase tracking-wider text-white/70 font-semibold">
+                Years Hosting
+              </span>
+            </div>
+          </motion.div>
+
+        </motion.div>
+
       </div>
     </section>
   );

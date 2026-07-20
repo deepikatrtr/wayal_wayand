@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 
 export default function Navbar() {
@@ -14,76 +14,73 @@ export default function Navbar() {
         transition={{ duration: 1 }}
         className="fixed top-3 md:top-5 left-1/2 -translate-x-1/2 z-[999] w-[96%] max-w-7xl"
       >
-        <div className="bg-black/25 backdrop-blur-md border border-white/10 rounded-full px-4 md:px-8 py-3 md:py-4 flex items-center justify-between shadow-2xl">
+        <div className="bg-black/35 backdrop-blur-md border border-white/10 rounded-xl px-4 md:px-8 py-3 flex items-center justify-between shadow-2xl">
 
           {/* DESKTOP NAVBAR */}
           <div className="hidden xl:flex items-center w-full">
 
             <Link
               to="/"
-              className="flex items-center gap-3"
+              className="flex items-center gap-3 group"
             >
-              <div
-                className="
-                  w-12 h-12
-                  rounded-full
-                  bg-[#d8b36a]
-                  flex
-                  items-center
-                  justify-center
-                  text-[#083b35]
-                  font-bold
-                  text-lg
-                "
-              >
-                TR
-              </div>
+              {/* Gold Leaf Sprout logo */}
+              <svg className="w-9 h-9 text-[#a3c4a0] stroke-current" viewBox="0 0 24 24" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3v18" />
+                <path d="M12 18c-3.5 0-6-2.5-6-6 0 0 2.5.5 6 1" />
+                <path d="M12 18c3.5 0 6-2.5 6-6 0 0-2.5.5-6 1" />
+                <path d="M12 13c-3-1-5-3-5-5.5 0 0 2-.2 5 .5" />
+                <path d="M12 13c3-1 5-3 5-5.5 0 0-2-.2-5 .5" />
+                <path d="M12 8C10 7 9 5.5 9 4.5c0 0 1.5-.2 3 .5" />
+                <path d="M12 8c2-1 3-2.5 3-3.5 0 0-1.5-.2-3 .5" />
+              </svg>
 
-              <h2 className="text-white text-2xl font-serif whitespace-nowrap">
-                Teczo Villas
-              </h2>
+              <div className="flex items-center leading-none">
+                <span className="text-white text-xl font-serif tracking-wide group-hover:text-[#a3c4a0] transition">WAYAL WAYANAD</span>
+              </div>
             </Link>
 
-            <div className="ml-auto mr-6 flex items-center gap-5 xl:gap-7 text-white/90 text-sm tracking-wide">
+            <div className="ml-auto mr-6 flex items-center gap-4 xl:gap-6 text-white/90 text-sm tracking-wide">
 
               <Link
                 to="/"
-                className="hover:text-[#d8b36a] transition duration-300"
+                className="hover:text-[#a3c4a0] transition duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#a3c4a0] hover:after:w-full after:transition-all after:duration-300"
               >
                 Home
               </Link>
 
               <Link
                 to="/about"
-                className="hover:text-[#d8b36a] transition duration-300"
+                className="hover:text-[#a3c4a0] transition duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#a3c4a0] hover:after:w-full after:transition-all after:duration-300"
               >
-                About
+                About Us
               </Link>
 
               <Link
                 to="/villas"
-                className="hover:text-[#d8b36a] transition duration-300"
+                className="hover:text-[#a3c4a0] transition duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#a3c4a0] hover:after:w-full after:transition-all after:duration-300"
               >
-                Villas
+                Stays
               </Link>
+
+
 
               <Link
                 to="/gallery"
-                className="hover:text-[#d8b36a] transition duration-300"
+                className="hover:text-[#a3c4a0] transition duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#a3c4a0] hover:after:w-full after:transition-all after:duration-300"
               >
                 Gallery
               </Link>
 
               <Link
                 to="/blog"
-                className="hover:text-[#d8b36a] transition duration-300"
+                className="hover:text-[#a3c4a0] transition duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#a3c4a0] hover:after:w-full after:transition-all after:duration-300"
               >
                 Blog
               </Link>
 
               <Link
                 to="/contact"
-                className="hover:text-[#d8b36a] transition duration-300"
+                className="hover:text-[#a3c4a0] transition duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#a3c4a0] hover:after:w-full after:transition-all after:duration-300"
               >
                 Contact
               </Link>
@@ -93,18 +90,24 @@ export default function Navbar() {
             <Link
               to="/booking"
               className="
-                bg-[#0f4c45]
-                hover:bg-[#145d54]
+                bg-[#183c2a]
+                hover:bg-[#205037]
                 px-5
-                py-3
+                py-2.5
                 rounded-full
                 text-white
                 font-medium
+                flex items-center gap-2.5
                 transition-all
                 duration-300
+                shadow-md
+                group
               "
             >
-              Book Now →
+              Book Now
+              <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center text-[#183c2a] group-hover:scale-110 transition duration-300">
+                <ArrowUpRight size={12} className="stroke-[3]" />
+              </div>
             </Link>
 
           </div>
@@ -120,7 +123,7 @@ export default function Navbar() {
                 className="
                   w-10 h-10
                   rounded-full
-                  bg-[#d8b36a]
+                  bg-[#a3c4a0]
                   flex
                   items-center
                   justify-center
@@ -128,11 +131,11 @@ export default function Navbar() {
                   font-bold
                 "
               >
-                TR
+                WW
               </div>
 
               <h2 className="text-white text-lg sm:text-xl font-serif whitespace-nowrap">
-                Teczo Villas
+                Wayal Wayanad
               </h2>
             </Link>
 
@@ -177,7 +180,7 @@ export default function Navbar() {
             <Link
               to="/"
               onClick={() => setMobileMenu(false)}
-              className="text-white hover:text-[#d8b36a]"
+              className="text-white hover:text-[#a3c4a0]"
             >
               Home
             </Link>
@@ -185,23 +188,25 @@ export default function Navbar() {
             <Link
               to="/about"
               onClick={() => setMobileMenu(false)}
-              className="text-white hover:text-[#d8b36a]"
+              className="text-white hover:text-[#a3c4a0]"
             >
-              About
+              About Us
             </Link>
 
             <Link
               to="/villas"
               onClick={() => setMobileMenu(false)}
-              className="text-white hover:text-[#d8b36a]"
+              className="text-white hover:text-[#a3c4a0]"
             >
-              Villas
+              Stays
             </Link>
+
+
 
             <Link
               to="/gallery"
               onClick={() => setMobileMenu(false)}
-              className="text-white hover:text-[#d8b36a]"
+              className="text-white hover:text-[#a3c4a0]"
             >
               Gallery
             </Link>
@@ -209,7 +214,7 @@ export default function Navbar() {
             <Link
               to="/blog"
               onClick={() => setMobileMenu(false)}
-              className="text-white hover:text-[#d8b36a]"
+              className="text-white hover:text-[#a3c4a0]"
             >
               Blog
             </Link>
@@ -217,7 +222,7 @@ export default function Navbar() {
             <Link
               to="/contact"
               onClick={() => setMobileMenu(false)}
-              className="text-white hover:text-[#d8b36a]"
+              className="text-white hover:text-[#a3c4a0]"
             >
               Contact
             </Link>
@@ -226,15 +231,19 @@ export default function Navbar() {
               to="/booking"
               onClick={() => setMobileMenu(false)}
               className="
-                bg-white
-                text-[#163b34]
+                bg-[#183c2a]
+                text-white
                 py-3
                 rounded-full
                 font-semibold
                 mt-2
+                flex items-center justify-center gap-2
               "
             >
-              Book Now →
+              Book Now
+              <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center text-[#183c2a]">
+                <ArrowUpRight size={12} className="stroke-[3]" />
+              </div>
             </Link>
 
           </div>

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+/* ── Smooth scroll ── */
 html {
   scroll-behavior: smooth;
 }
@@ -13,4 +14,129 @@ body {
 
 h1,h2,h3,h4 {
   font-family: Georgia, serif;
+}
+
+/* ── Global page transition layer ── */
+/* Prevents layout shift flash between page transitions */
+#root {
+  isolation: isolate;
+}
+
+/* ── Smooth image rendering ── */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1ede6;
+}
+::-webkit-scrollbar-thumb {
+  background: #183c2a;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #225039;
+}
+
+/* ── Selection color ── */
+::selection {
+  background: #183c2a22;
+  color: #163b34;
+}
+
+/* ── Global hover transition for interactive elements ── */
+a, button {
+  transition: color 0.25s ease, background-color 0.25s ease,
+              border-color 0.25s ease, opacity 0.25s ease,
+              transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ── Underline animation helper ── */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* ── Shimmer loading skeleton ── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #f0ede8 25%, #e8e4dc 50%, #f0ede8 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.8s infinite linear;
+}
+
+/* ── Pulse glow (for CTA highlights) ── */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(24, 60, 42, 0.18); }
+  50%       { box-shadow: 0 0 0 12px rgba(24, 60, 42, 0); }
+}
+.pulse-glow {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+/* ── Float animation (used on badges/icons) ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ── Fade in up (pure CSS fallback) ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeInUp {
+  animation: fadeInUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Scale in ── */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.animate-scaleIn {
+  animation: scaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Slow pan (for hero images) ── */
+@keyframes slowPan {
+  0%   { transform: scale(1.06) translateX(0); }
+  100% { transform: scale(1.06) translateX(-2%); }
+}
+.hero-pan {
+  animation: slowPan 18s ease-in-out infinite alternate;
+}
+
+/* ── Image hover zoom (applied via group) ── */
+.img-hover-zoom {
+  overflow: hidden;
+}
+.img-hover-zoom img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-hover-zoom:hover img {
+  transform: scale(1.06);
 }

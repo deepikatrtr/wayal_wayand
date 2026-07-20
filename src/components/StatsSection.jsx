@@ -146,7 +146,7 @@ return ( <section className="bg-[#163b34] py-20">
         </p>
 
         <p className="text-white/70 mt-4">
-          Guests from around the world trust Teczo Villas.
+          Guests from across India trust Wayal Wayanad Farm Resort.
         </p>
       </motion.div>
 

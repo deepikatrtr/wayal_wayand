@@ -8,28 +8,57 @@ import {
   Check,
 } from "lucide-react";
 import Footer from "../components/Footer";
-import heroImg from "../assets/1.png";
-import package1 from "../assets/2.png";
-import package2 from "../assets/3.png";
-import package3 from "../assets/4.png";
+import heroImg from "../assets/resort_house.jpg";
+import package1 from "../assets/resort_house.jpg";
+import package2 from "../assets/resort_veranda.png";
+import package3 from "../assets/resort_path.png";
 
 const packages = [
   {
-    name: "Deluxe Villa",
-    price: "₹24,999",
+    name: "Spacious Family Room",
+    price: "₹4,500",
     image: package1,
   },
   {
-    name: "Premium Villa",
-    price: "₹49,999",
+    name: "Deluxe Garden Cottage",
+    price: "₹6,500",
     image: package2,
   },
   {
-    name: "Presidential Villa",
-    price: "₹89,999",
+    name: "Premium Farm Cottage",
+    price: "₹8,500",
     image: package3,
   },
 ];
+
+// ─── Animation Variants ──────────────────────────────────────────────────────
+
+const fadeUpViewport = {
+  hidden: { opacity: 0, y: 25 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+const packageStagger = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1 } },
+};
+
+const packageCard = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
+};
+
+const badgeStagger = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1 } },
+};
+
+const badgeItem = {
+  hidden: { opacity: 0, scale: 0.85 },
+  show: { opacity: 1, scale: 1, transition: { duration: 0.45, ease: "easeOut" } },
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
 
 export default function Booking() {
   return (
@@ -51,18 +80,36 @@ export default function Booking() {
 
           <div className="max-w-7xl mx-auto w-full px-6 md:px-12 lg:px-16">
 
-            <p className="uppercase tracking-[8px] text-white/80 mb-6">
+            {/* Hero subtext — delay 0.4 */}
+            <motion.p
+              className="uppercase tracking-[8px] text-white/80 mb-6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4, duration: 0.7 }}
+            >
               Reserve Your Stay
-            </p>
+            </motion.p>
 
-            <h1 className="font-serif leading-none text-[4rem] md:text-[7rem] lg:text-[10rem]">
+            {/* Hero H1 — custom ease */}
+            <motion.h1
+              className="font-serif leading-none text-[4rem] md:text-[7rem] lg:text-[10rem]"
+              initial={{ opacity: 0, y: 60 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            >
               Booking
-            </h1>
+            </motion.h1>
 
-            <p className="mt-8 text-white/80 text-lg md:text-xl max-w-2xl">
-              Experience luxury hospitality, personalized service,
-              and unforgettable stays designed for exceptional memories.
-            </p>
+            {/* Hero body copy — delay 0.4 */}
+            <motion.p
+              className="mt-8 text-white/80 text-lg md:text-xl max-w-2xl"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4, duration: 0.7 }}
+            >
+              Experience warm hospitality, authentic local meals,
+              and a peaceful rural getaway designed for exceptional family memories.
+            </motion.p>
 
           </div>
 
@@ -73,10 +120,16 @@ export default function Booking() {
       {/* INTRO CARD */}
       <section className="relative py-20 px-6">
 
-        <div className="max-w-6xl mx-auto bg-[#0d4d46] border border-white/10 rounded-[40px] p-10 md:p-16 shadow-2xl">
+        <motion.div
+          className="max-w-6xl mx-auto bg-[#0d4d46] border border-white/10 rounded-[40px] p-10 md:p-16 shadow-2xl"
+          variants={fadeUpViewport}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-60px" }}
+        >
 
           <p className="uppercase tracking-[5px] text-white/70 mb-4">
-            Luxury Reservations
+            Resort Reservations
           </p>
 
           <h2 className="font-serif text-4xl md:text-6xl mb-6">
@@ -84,11 +137,11 @@ export default function Booking() {
           </h2>
 
           <p className="text-white/70 text-lg leading-relaxed">
-            Reserve your dream villa and enjoy a world-class hospitality
-            experience crafted around comfort, privacy, and luxury.
+            Reserve your room or cottage and enjoy a peaceful rural hospitality
+            experience crafted around comfort, nature, and organic farm beauty.
           </p>
 
-        </div>
+        </motion.div>
 
       </section>
 
@@ -106,40 +159,82 @@ export default function Booking() {
               className="bg-[#0d4d46] border border-white/10 rounded-[40px] p-10 shadow-2xl"
             >
 
-              <h2 className="font-serif text-white text-5xl mb-10">
+              {/* Form section heading — whileInView fadeUp */}
+              <motion.h2
+                className="font-serif text-white text-5xl mb-10"
+                variants={fadeUpViewport}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-60px" }}
+              >
                 Booking Details
-              </h2>
+              </motion.h2>
 
               <form className="space-y-6">
 
-                <input
-                  type="text"
-                  placeholder="Full Name"
-                  className="w-full p-4 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/50 outline-none"
-                />
-
-                <input
-                  type="email"
-                  placeholder="Email Address"
-                  className="w-full p-4 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/50 outline-none"
-                />
-
-                <input
-                  type="tel"
-                  placeholder="Phone Number"
-                  className="w-full p-4 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/50 outline-none"
-                />
-
-                <select
-                  className="w-full p-4 rounded-xl bg-white/10 border border-white/10 text-white outline-none"
+                {/* Field rows — staggered whileInView with x:-20 */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.05 }}
+                  viewport={{ once: true }}
                 >
-                  <option>Select Villa</option>
-                  <option>Presidential Villa</option>
-                  <option>Premium Villa</option>
-                  <option>Deluxe Villa</option>
-                </select>
+                  <input
+                    type="text"
+                    placeholder="Full Name"
+                    className="w-full p-4 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/50 outline-none"
+                  />
+                </motion.div>
 
-                <div className="grid md:grid-cols-2 gap-4">
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <input
+                    type="email"
+                    placeholder="Email Address"
+                    className="w-full p-4 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/50 outline-none"
+                  />
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.15 }}
+                  viewport={{ once: true }}
+                >
+                  <input
+                    type="tel"
+                    placeholder="Phone Number"
+                    className="w-full p-4 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/50 outline-none"
+                  />
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  viewport={{ once: true }}
+                >
+                  <select
+                    className="w-full p-4 rounded-xl bg-white/10 border border-white/10 text-white outline-none"
+                  >
+                    <option>Select Room / Cottage</option>
+                    <option>Spacious Family Room</option>
+                    <option>Deluxe Garden Cottage</option>
+                    <option>Premium Farm Cottage</option>
+                  </select>
+                </motion.div>
+
+                <motion.div
+                  className="grid md:grid-cols-2 gap-4"
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.25 }}
+                  viewport={{ once: true }}
+                >
 
                   <input
                     type="date"
@@ -151,26 +246,47 @@ export default function Booking() {
                     className="p-4 rounded-xl bg-white/10 border border-white/10 text-white outline-none"
                   />
 
-                </div>
+                </motion.div>
 
-                <input
-                  type="number"
-                  placeholder="Number Of Guests"
-                  className="w-full p-4 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/50 outline-none"
-                />
-
-                <textarea
-                  rows="5"
-                  placeholder="Special Requests"
-                  className="w-full p-4 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/50 outline-none"
-                />
-
-                <button
-                  type="submit"
-                  className="w-full bg-white text-[#163b34] py-4 rounded-xl font-semibold hover:scale-[1.02] transition"
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  viewport={{ once: true }}
                 >
-                  Confirm Reservation
-                </button>
+                  <input
+                    type="number"
+                    placeholder="Number Of Guests"
+                    className="w-full p-4 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/50 outline-none"
+                  />
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.35 }}
+                  viewport={{ once: true }}
+                >
+                  <textarea
+                    rows="5"
+                    placeholder="Special Requests"
+                    className="w-full p-4 rounded-xl bg-white/10 border border-white/10 text-white placeholder:text-white/50 outline-none"
+                  />
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.4 }}
+                  viewport={{ once: true }}
+                >
+                  <button
+                    type="submit"
+                    className="w-full bg-white text-[#163b34] py-4 rounded-xl font-semibold hover:scale-[1.02] transition"
+                  >
+                    Confirm Reservation
+                  </button>
+                </motion.div>
 
               </form>
 
@@ -194,7 +310,14 @@ export default function Booking() {
                 Directly?
               </h2>
 
-              <div className="space-y-6 mt-12">
+              {/* Trust badges — stagger whileInView */}
+              <motion.div
+                className="space-y-6 mt-12"
+                variants={badgeStagger}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-60px" }}
+              >
 
                 {[
                   {
@@ -217,8 +340,9 @@ export default function Booking() {
                   const Icon = item.icon;
 
                   return (
-                    <div
+                    <motion.div
                       key={index}
+                      variants={badgeItem}
                       className="bg-[#0d4d46] border border-white/10 p-8 rounded-[30px] shadow-2xl flex gap-5"
                     >
                       <Icon
@@ -232,15 +356,15 @@ export default function Booking() {
                         </h3>
 
                         <p className="text-white/70 mt-2">
-                          Premium guest experience with luxury hospitality.
+                          Premium guest experience with traditional farm hospitality.
                         </p>
                       </div>
 
-                    </div>
+                    </motion.div>
                   );
                 })}
 
-              </div>
+              </motion.div>
 
             </motion.div>
 
@@ -253,22 +377,37 @@ export default function Booking() {
 
           <div className="text-center mb-20">
 
-            <p className="uppercase tracking-[5px] text-white/50 mb-4">
-              Luxury Packages
-            </p>
+            <motion.div
+              variants={fadeUpViewport}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-60px" }}
+            >
+              <p className="uppercase tracking-[5px] text-white/50 mb-4">
+                Resort Packages
+              </p>
 
-            <h2 className="font-serif text-white text-5xl md:text-7xl lg:text-8xl">
-              Choose Your Villa
-            </h2>
+              <h2 className="font-serif text-white text-5xl md:text-7xl lg:text-8xl">
+                Choose Your Stay
+              </h2>
+            </motion.div>
 
           </div>
 
-          <div className="grid lg:grid-cols-3 gap-10">
+          {/* Package cards stagger container */}
+          <motion.div
+            className="grid lg:grid-cols-3 gap-10"
+            variants={packageStagger}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-60px" }}
+          >
 
             {packages.map((pkg, index) => (
               <motion.div
                 key={index}
-                whileHover={{ y: -10 }}
+                variants={packageCard}
+                whileHover={{ y: -6 }}
                 className="bg-[#0d4d46] rounded-[35px] overflow-hidden shadow-2xl border border-white/10"
               >
                 <img
@@ -315,7 +454,7 @@ export default function Booking() {
               </motion.div>
             ))}
 
-          </div>
+          </motion.div>
 
         </section>
 
@@ -324,25 +463,32 @@ export default function Booking() {
 
           <div className="max-w-4xl mx-auto text-center px-6">
 
-            <Calendar
-              size={60}
-              className="mx-auto text-[#d8b36a] mb-8"
-            />
+            <motion.div
+              variants={fadeUpViewport}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-60px" }}
+            >
+              <Calendar
+                size={60}
+                className="mx-auto text-[#d8b36a] mb-8"
+              />
 
-            <h2 className="font-serif text-white text-5xl md:text-7xl lg:text-8xl">
-              Your Luxury
-              <br />
-              Getaway Awaits
-            </h2>
+              <h2 className="font-serif text-white text-5xl md:text-7xl lg:text-8xl">
+                Your Rural
+                <br />
+                Getaway Awaits
+              </h2>
 
-            <p className="text-white/70 mt-8 text-lg">
-              Reserve today and experience world-class hospitality,
-              breathtaking views, and unforgettable memories.
-            </p>
+              <p className="text-white/70 mt-8 text-lg">
+                Reserve today and experience authentic homemade food,
+                breathtaking natural views, and unforgettable memories.
+              </p>
 
-            <button className="mt-10 bg-white text-[#163b34] px-10 py-4 rounded-full font-semibold hover:scale-105 transition">
-              Book Now
-            </button>
+              <button className="mt-10 bg-white text-[#163b34] px-10 py-4 rounded-full font-semibold hover:scale-105 transition">
+                Book Now
+              </button>
+            </motion.div>
 
           </div>
 
